@@ -1,32 +1,33 @@
 USE ipl_analysis;
 
--- Drop tables if exist
 DROP TABLE IF EXISTS deliveries;
 DROP TABLE IF EXISTS matches;
 
--- Create matches table
+-- matches: id,season,city,date,match_type,player_of_match,venue,team1,team2,toss_winner,toss_decision,winner,result,result_margin,target_runs,target_overs,super_over,method,umpire1,umpire2
 CREATE TABLE matches (
     id INT PRIMARY KEY,
-    season INT,
+    season VARCHAR(10),
     city VARCHAR(100),
     date DATE,
+    match_type VARCHAR(50),
+    player_of_match VARCHAR(100),
+    venue VARCHAR(200),
     team1 VARCHAR(100),
     team2 VARCHAR(100),
     toss_winner VARCHAR(100),
     toss_decision VARCHAR(20),
-    result VARCHAR(50),
-    dl_applied INT,
     winner VARCHAR(100),
-    win_by_runs INT,
-    win_by_wickets INT,
-    player_of_match VARCHAR(100),
-    venue VARCHAR(200),
+    result VARCHAR(50),
+    result_margin VARCHAR(20),
+    target_runs VARCHAR(20),
+    target_overs VARCHAR(20),
+    super_over VARCHAR(5),
+    method VARCHAR(20),
     umpire1 VARCHAR(100),
-    umpire2 VARCHAR(100),
-    umpire3 VARCHAR(100)
+    umpire2 VARCHAR(100)
 );
 
--- Create deliveries table
+-- deliveries: match_id,inning,batting_team,bowling_team,over,ball,batter,bowler,non_striker,batsman_runs,extra_runs,total_runs,extras_type,is_wicket,player_dismissed,dismissal_kind,fielder
 CREATE TABLE deliveries (
     match_id INT,
     inning INT,
@@ -34,45 +35,42 @@ CREATE TABLE deliveries (
     bowling_team VARCHAR(100),
     over_num INT,
     ball INT,
-    batsman VARCHAR(100),
-    non_striker VARCHAR(100),
+    batter VARCHAR(100),
     bowler VARCHAR(100),
-    is_super_over INT,
-    wide_runs INT,
-    bye_runs INT,
-    legbye_runs INT,
-    noball_runs INT,
-    penalty_runs INT,
+    non_striker VARCHAR(100),
     batsman_runs INT,
     extra_runs INT,
     total_runs INT,
+    extras_type VARCHAR(50),
+    is_wicket INT,
     player_dismissed VARCHAR(100),
     dismissal_kind VARCHAR(100),
     fielder VARCHAR(100)
 );
 
--- Load matches data
 LOAD DATA LOCAL INFILE 'C:/Users/somsh/.gemini/antigravity-ide/scratch/ipl-sql-analysis/matches.csv'
 INTO TABLE matches
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS
-(id, season, city, @date_val, team1, team2, toss_winner, toss_decision, result, dl_applied, winner, win_by_runs, win_by_wickets, player_of_match, venue, umpire1, umpire2, umpire3)
-SET date = STR_TO_DATE(@date_val, '%Y-%m-%d');
+(id, season, city, @dt, match_type, player_of_match, venue, team1, team2, toss_winner, toss_decision, winner, result, result_margin, target_runs, target_overs, super_over, method, umpire1, umpire2)
+SET date = STR_TO_DATE(@dt, '%Y-%m-%d');
 
--- Load deliveries data
 LOAD DATA LOCAL INFILE 'C:/Users/somsh/.gemini/antigravity-ide/scratch/ipl-sql-analysis/deliveries.csv'
 INTO TABLE deliveries
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS
-(match_id, inning, batting_team, bowling_team, over_num, ball, batsman, non_striker, bowler, is_super_over, wide_runs, bye_runs, legbye_runs, noball_runs, penalty_runs, batsman_runs, extra_runs, total_runs, @dismissed, @dismissal, @fielder)
-SET player_dismissed = NULLIF(@dismissed, ''),
-    dismissal_kind = NULLIF(@dismissal, ''),
-    fielder = NULLIF(@fielder, '');
+(match_id, inning, batting_team, bowling_team, over_num, ball, batter, bowler, non_striker, batsman_runs, extra_runs, total_runs, @ext_type, is_wicket, @dismissed, @dismissal, @fielder)
+SET extras_type    = NULLIF(@ext_type, ''),
+    player_dismissed = NULLIF(@dismissed, ''),
+    dismissal_kind   = NULLIF(@dismissal, ''),
+    fielder          = NULLIF(@fielder, '');
 
-SELECT 'Tables created and data imported!' AS Status;
+SELECT 'Import complete!' AS Status;
 SELECT COUNT(*) AS total_matches FROM matches;
 SELECT COUNT(*) AS total_deliveries FROM deliveries;
+SELECT DISTINCT toss_decision FROM matches LIMIT 5;
+SELECT DISTINCT winner FROM matches WHERE winner IS NOT NULL LIMIT 5;

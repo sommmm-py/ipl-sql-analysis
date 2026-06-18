@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IPL Analytics Dashboard | Som Shivsharan</title>
+  <meta name="description" content="Interactive IPL Cricket Data Analysis Dashboard — SQL + Data Visualization by Som Shivsharan"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo">🏏</div>
+    <div>
+      <h1 class="header-title">IPL Analytics Dashboard</h1>
+      <p class="header-sub">2008 – 2024 · SQL + Data Visualization Project</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <a href="https://github.com/sommmm-py/ipl-sql-analysis" target="_blank" class="btn-outline">
+      <i class="fa-brands fa-github"></i> View SQL Queries
+    </a>
+    <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+      <i class="fa-solid fa-sun icon-sun"></i>
+      <i class="fa-solid fa-moon icon-moon" style="display:none"></i>
+    </button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- KPI CARDS -->
+  <section class="kpi-grid" id="kpi-section">
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6"><i class="fa-solid fa-cricket-bat-ball"></i></div>
+      <div class="kpi-info">
+        <p class="kpi-label">Total Matches</p>
+        <h2 class="kpi-value" id="kpi-matches">—</h2>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(16,185,129,0.15);color:#10b981"><i class="fa-solid fa-calendar-days"></i></div>
+      <div class="kpi-info">
+        <p class="kpi-label">Seasons</p>
+        <h2 class="kpi-value" id="kpi-seasons">—</h2>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(245,158,11,0.15);color:#f59e0b"><i class="fa-solid fa-users"></i></div>
+      <div class="kpi-info">
+        <p class="kpi-label">Teams</p>
+        <h2 class="kpi-value" id="kpi-teams">—</h2>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(239,68,68,0.15);color:#ef4444"><i class="fa-solid fa-baseball"></i></div>
+      <div class="kpi-info">
+        <p class="kpi-label">Total Deliveries</p>
+        <h2 class="kpi-value" id="kpi-deliveries">—</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTS ROW 1 -->
+  <div class="charts-grid">
+    <div class="chart-card wide">
+      <div class="chart-header">
+        <h3><i class="fa-solid fa-chart-line"></i> Season-wise Runs Trend</h3>
+      </div>
+      <div class="chart-body"><canvas id="seasonChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3><i class="fa-solid fa-trophy"></i> Team Wins (All Time)</h3>
+      </div>
+      <div class="chart-body"><canvas id="teamWinsChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 2 -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3><i class="fa-solid fa-person-running"></i> Top 10 Run Scorers</h3>
+      </div>
+      <div class="chart-body"><canvas id="batsmenChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3><i class="fa-solid fa-wind"></i> Top 10 Wicket Takers</h3>
+      </div>
+      <div class="chart-body"><canvas id="bowlersChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 3 -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3><i class="fa-solid fa-dice"></i> Toss Analysis</h3>
+      </div>
+      <div class="chart-body chart-small"><canvas id="tossChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3><i class="fa-solid fa-star"></i> Top Player of the Match</h3>
+      </div>
+      <div class="chart-body"><canvas id="pomChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3><i class="fa-solid fa-location-dot"></i> City-wise Matches</h3>
+      </div>
+      <div class="chart-body"><canvas id="cityChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- CHAMPIONS TABLE -->
+  <div class="table-card">
+    <div class="table-header">
+      <h3><i class="fa-solid fa-crown"></i> Season-wise Champions</h3>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table" id="champions-table">
+        <thead>
+          <tr><th>Season</th><th>Champion 🏆</th></tr>
+        </thead>
+        <tbody id="champions-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TOP BATSMEN TABLE -->
+  <div class="table-card">
+    <div class="table-header">
+      <h3><i class="fa-solid fa-ranking-star"></i> Top 10 Run Scorers — All Time</h3>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Batsman</th><th>Runs</th><th>Matches</th><th>4s</th><th>6s</th></tr>
+        </thead>
+        <tbody id="batsmen-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Built with ❤️ by <strong>Som Shivsharan</strong> &nbsp;|&nbsp;
+    <a href="https://github.com/sommmm-py/ipl-sql-analysis" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+    &nbsp;|&nbsp;
+    <a href="https://www.linkedin.com/in/som-shivsharan-ba627636a" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+  </p>
+  <p class="footer-sub">Dataset: IPL Complete Dataset 2008–2024 · Source: Kaggle</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

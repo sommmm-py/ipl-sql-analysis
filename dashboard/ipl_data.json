@@ -1,0 +1,444 @@
+{
+  "kpis": {
+    "total_matches": 1095,
+    "total_seasons": 17,
+    "total_teams": 19,
+    "total_deliveries": 260920
+  },
+  "top_batsmen": [
+    {
+      "name": "V Kohli",
+      "total_runs": "8014",
+      "matches": 244,
+      "sixes": "273",
+      "fours": "708"
+    },
+    {
+      "name": "S Dhawan",
+      "total_runs": "6769",
+      "matches": 221,
+      "sixes": "153",
+      "fours": "768"
+    },
+    {
+      "name": "RG Sharma",
+      "total_runs": "6630",
+      "matches": 251,
+      "sixes": "281",
+      "fours": "599"
+    },
+    {
+      "name": "DA Warner",
+      "total_runs": "6567",
+      "matches": 184,
+      "sixes": "236",
+      "fours": "663"
+    },
+    {
+      "name": "SK Raina",
+      "total_runs": "5536",
+      "matches": 200,
+      "sixes": "204",
+      "fours": "506"
+    },
+    {
+      "name": "MS Dhoni",
+      "total_runs": "5243",
+      "matches": 228,
+      "sixes": "252",
+      "fours": "363"
+    },
+    {
+      "name": "AB de Villiers",
+      "total_runs": "5181",
+      "matches": 170,
+      "sixes": "253",
+      "fours": "414"
+    },
+    {
+      "name": "CH Gayle",
+      "total_runs": "4997",
+      "matches": 141,
+      "sixes": "359",
+      "fours": "408"
+    },
+    {
+      "name": "RV Uthappa",
+      "total_runs": "4954",
+      "matches": 197,
+      "sixes": "182",
+      "fours": "481"
+    },
+    {
+      "name": "KD Karthik",
+      "total_runs": "4843",
+      "matches": 233,
+      "sixes": "161",
+      "fours": "466"
+    }
+  ],
+  "top_bowlers": [
+    {
+      "name": "YS Chahal",
+      "wickets": 205,
+      "matches": 120
+    },
+    {
+      "name": "PP Chawla",
+      "wickets": 192,
+      "matches": 126
+    },
+    {
+      "name": "DJ Bravo",
+      "wickets": 183,
+      "matches": 110
+    },
+    {
+      "name": "B Kumar",
+      "wickets": 181,
+      "matches": 111
+    },
+    {
+      "name": "R Ashwin",
+      "wickets": 180,
+      "matches": 124
+    },
+    {
+      "name": "SP Narine",
+      "wickets": 180,
+      "matches": 111
+    },
+    {
+      "name": "A Mishra",
+      "wickets": 174,
+      "matches": 105
+    },
+    {
+      "name": "SL Malinga",
+      "wickets": 170,
+      "matches": 91
+    },
+    {
+      "name": "JJ Bumrah",
+      "wickets": 168,
+      "matches": 86
+    },
+    {
+      "name": "RA Jadeja",
+      "wickets": 160,
+      "matches": 98
+    }
+  ],
+  "team_wins": [
+    {
+      "team": "Mumbai Indians",
+      "wins": 144
+    },
+    {
+      "team": "Chennai Super Kings",
+      "wins": 138
+    },
+    {
+      "team": "Kolkata Knight Riders",
+      "wins": 131
+    },
+    {
+      "team": "Royal Challengers Bangalore",
+      "wins": 116
+    },
+    {
+      "team": "Rajasthan Royals",
+      "wins": 112
+    },
+    {
+      "team": "Kings XI Punjab",
+      "wins": 88
+    },
+    {
+      "team": "Sunrisers Hyderabad",
+      "wins": 88
+    },
+    {
+      "team": "Delhi Daredevils",
+      "wins": 67
+    },
+    {
+      "team": "Delhi Capitals",
+      "wins": 48
+    },
+    {
+      "team": "Deccan Chargers",
+      "wins": 29
+    }
+  ],
+  "season_stats": [
+    {
+      "season": "2007/08",
+      "matches": 58,
+      "total_runs": "17937",
+      "sixes": "623"
+    },
+    {
+      "season": "2009",
+      "matches": 57,
+      "total_runs": "16353",
+      "sixes": "508"
+    },
+    {
+      "season": "2009/10",
+      "matches": 60,
+      "total_runs": "18883",
+      "sixes": "587"
+    },
+    {
+      "season": "2011",
+      "matches": 73,
+      "total_runs": "21154",
+      "sixes": "639"
+    },
+    {
+      "season": "2012",
+      "matches": 74,
+      "total_runs": "22453",
+      "sixes": "733"
+    },
+    {
+      "season": "2013",
+      "matches": 76,
+      "total_runs": "22602",
+      "sixes": "681"
+    },
+    {
+      "season": "2014",
+      "matches": 60,
+      "total_runs": "18931",
+      "sixes": "715"
+    },
+    {
+      "season": "2015",
+      "matches": 59,
+      "total_runs": "18353",
+      "sixes": "692"
+    },
+    {
+      "season": "2016",
+      "matches": 60,
+      "total_runs": "18862",
+      "sixes": "639"
+    },
+    {
+      "season": "2017",
+      "matches": 59,
+      "total_runs": "18786",
+      "sixes": "706"
+    },
+    {
+      "season": "2018",
+      "matches": 60,
+      "total_runs": "19901",
+      "sixes": "872"
+    },
+    {
+      "season": "2019",
+      "matches": 60,
+      "total_runs": "19434",
+      "sixes": "786"
+    },
+    {
+      "season": "2020/21",
+      "matches": 60,
+      "total_runs": "19416",
+      "sixes": "736"
+    },
+    {
+      "season": "2021",
+      "matches": 60,
+      "total_runs": "18637",
+      "sixes": "687"
+    },
+    {
+      "season": "2022",
+      "matches": 74,
+      "total_runs": "24395",
+      "sixes": "1062"
+    },
+    {
+      "season": "2023",
+      "matches": 74,
+      "total_runs": "25688",
+      "sixes": "1124"
+    },
+    {
+      "season": "2024",
+      "matches": 71,
+      "total_runs": "25971",
+      "sixes": "1261"
+    }
+  ],
+  "toss_analysis": [
+    {
+      "toss_decision": "field",
+      "total": 700,
+      "won_match": "377"
+    },
+    {
+      "toss_decision": "bat",
+      "total": 390,
+      "won_match": "177"
+    }
+  ],
+  "pom_awards": [
+    {
+      "name": "AB de Villiers",
+      "awards": 25
+    },
+    {
+      "name": "CH Gayle",
+      "awards": 22
+    },
+    {
+      "name": "RG Sharma",
+      "awards": 19
+    },
+    {
+      "name": "DA Warner",
+      "awards": 18
+    },
+    {
+      "name": "V Kohli",
+      "awards": 18
+    },
+    {
+      "name": "MS Dhoni",
+      "awards": 17
+    },
+    {
+      "name": "RA Jadeja",
+      "awards": 16
+    },
+    {
+      "name": "SR Watson",
+      "awards": 16
+    },
+    {
+      "name": "YK Pathan",
+      "awards": 16
+    },
+    {
+      "name": "SP Narine",
+      "awards": 15
+    }
+  ],
+  "city_matches": [
+    {
+      "city": "Mumbai",
+      "matches": 173
+    },
+    {
+      "city": "Kolkata",
+      "matches": 93
+    },
+    {
+      "city": "Delhi",
+      "matches": 90
+    },
+    {
+      "city": "Chennai",
+      "matches": 85
+    },
+    {
+      "city": "Hyderabad",
+      "matches": 77
+    },
+    {
+      "city": "Bangalore",
+      "matches": 65
+    },
+    {
+      "city": "Chandigarh",
+      "matches": 61
+    },
+    {
+      "city": "Jaipur",
+      "matches": 57
+    },
+    {
+      "city": "Pune",
+      "matches": 51
+    },
+    {
+      "city": "Abu Dhabi",
+      "matches": 37
+    }
+  ],
+  "champions": [
+    {
+      "season": "2007/08",
+      "champion": "Rajasthan Royals"
+    },
+    {
+      "season": "2009",
+      "champion": "Deccan Chargers"
+    },
+    {
+      "season": "2009/10",
+      "champion": "Chennai Super Kings"
+    },
+    {
+      "season": "2011",
+      "champion": "Chennai Super Kings"
+    },
+    {
+      "season": "2012",
+      "champion": "Kolkata Knight Riders"
+    },
+    {
+      "season": "2013",
+      "champion": "Mumbai Indians"
+    },
+    {
+      "season": "2014",
+      "champion": "Kolkata Knight Riders"
+    },
+    {
+      "season": "2015",
+      "champion": "Mumbai Indians"
+    },
+    {
+      "season": "2016",
+      "champion": "Sunrisers Hyderabad"
+    },
+    {
+      "season": "2017",
+      "champion": "Mumbai Indians"
+    },
+    {
+      "season": "2018",
+      "champion": "Chennai Super Kings"
+    },
+    {
+      "season": "2019",
+      "champion": "Mumbai Indians"
+    },
+    {
+      "season": "2020/21",
+      "champion": "Mumbai Indians"
+    },
+    {
+      "season": "2021",
+      "champion": "Chennai Super Kings"
+    },
+    {
+      "season": "2022",
+      "champion": "Gujarat Titans"
+    },
+    {
+      "season": "2023",
+      "champion": "Chennai Super Kings"
+    },
+    {
+      "season": "2024",
+      "champion": "Kolkata Knight Riders"
+    }
+  ]
+}
